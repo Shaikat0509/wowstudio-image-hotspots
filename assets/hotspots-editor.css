@@ -1,0 +1,92 @@
+/* WOWStudio Image Hotspots — editor canvas only. */
+
+/* A hotspot's card is open while the hotspot, its pin, its card or anything inside the card is selected. */
+.elementor-editor-active .wow-hs .wow-hs-item:is(.elementor-element-editable, :has(.elementor-element-editable)) > .wow-hs-card,
+.elementor-editor-active .wow-hs[data-editor-open-all] .wow-hs-item > .wow-hs-card {
+	visibility: visible;
+	opacity: 1;
+	pointer-events: auto;
+	translate: 0 0;
+	transition: none;
+}
+
+.elementor-editor-active .wow-hs .wow-hs-item:is(.elementor-element-editable, :has(.elementor-element-editable)) {
+	z-index: 6;
+}
+
+/* In the editor the sheet would cover the canvas; keep the popover. */
+@media (max-width: 767px) {
+	.elementor-editor-active .wow-hs[data-mobile="sheet"] .wow-hs-item > .wow-hs-card {
+		position: absolute;
+		left: 0;
+		right: auto;
+		bottom: var(--wow-gap);
+		top: auto;
+		width: min(280px, 80vw);
+		transform: translateX(calc(-50% + var(--wow-shift)));
+	}
+}
+
+.elementor-editor-active .wow-hs .wow-hs-pin {
+	cursor: grab;
+	touch-action: none;
+}
+
+.elementor-editor-active .wow-hs.wow-hs--dragging,
+.elementor-editor-active .wow-hs.wow-hs--dragging .wow-hs-pin {
+	cursor: grabbing;
+	user-select: none;
+}
+
+.elementor-editor-active .wow-hs .wow-hs-item--dragging {
+	z-index: 10;
+}
+
+.elementor-editor-active .wow-hs .wow-hs-item--dragging > .wow-hs-card {
+	visibility: hidden;
+	opacity: 0;
+}
+
+/* Live coordinates while dragging */
+.elementor-editor-active .wow-hs .wow-hs-pin[data-wow-coords]::before {
+	content: attr(data-wow-coords);
+	position: absolute;
+	bottom: calc(100% + 10px);
+	left: 50%;
+	translate: -50% 0;
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: #111;
+	color: #fff;
+	font: 600 11px/1.4 system-ui, sans-serif;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.elementor-editor-active .wow-hs .wow-hs__image {
+	cursor: crosshair;
+}
+
+/* Hint on the selected root */
+.elementor-editor-active .wow-hs.elementor-element-editable::after {
+	content: "Drag pins to move · Double-click the image to add";
+	position: absolute;
+	left: 12px;
+	bottom: 12px;
+	z-index: 20;
+	padding: 5px 10px;
+	border-radius: 6px;
+	background: rgba(17, 17, 17, 0.82);
+	color: #fff;
+	font: 500 12px/1.4 system-ui, sans-serif;
+	pointer-events: none;
+}
+
+/* Pins never hold children: drop Elementor's empty drop-zone and its 120px min-height. */
+.elementor-editor-active .wow-hs .wow-hs-item > .wow-hs-pin.e-atomic-element {
+	min-height: 0;
+}
+
+.elementor-editor-active .wow-hs .wow-hs-pin > .elementor-empty-view {
+	display: none;
+}

@@ -1,0 +1,14 @@
+{% import 'elementor/macros' as m %}
+<div role="dialog" aria-modal="false" tabindex="-1" class="{{ m.render_base_classes(id, base_styles, settings, ['wow-hs-card']) }} {{ editor_classes | default('') }}"
+	{{- ' ' }}{{ m.render_data_attributes(id, type, interaction_id) }}
+	{{- m.render_custom_attributes(settings, editor_attributes) }}>
+	<!-- elementor-children-placeholder -->
+	<div class="wow-hs-card__tour" data-wow-tour>
+		<span class="wow-hs-card__step" data-wow-step></span>
+		<span class="wow-hs-card__tour-buttons">
+			<button type="button" class="wow-hs-card__tour-btn" data-wow-prev>Back</button>
+			<button type="button" class="wow-hs-card__tour-btn wow-hs-card__tour-btn--next" data-wow-next>Next</button>
+		</span>
+	</div>
+	<button type="button" class="wow-hs-card__close" data-wow-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+</div>
